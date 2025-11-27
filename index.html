@@ -1,195 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8" />
 <title>Grade 9 Exam Checklist</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f4f4f4;
-        padding: 20px;
-    }
-
-    .tabs {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 20px;
-    }
-
-    .tab {
-        padding: 10px 20px;
-        background: #ddd;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: bold;
-    }
-
-    .tab.active {
-        background: #0074A8;
-        color: white;
-    }
-
-    .tab-content {
-        display: none;
-        background: white;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 0 8px rgba(0,0,0,0.2);
-    }
-
-    .tab-content.active {
-        display: block;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
-    }
-
-    th, td {
-        padding: 10px;
-        border-bottom: 1px solid #ccc;
-        text-align: left;
-    }
-
-    th {
-        background: #0074A8;
-        color: white;
-    }
+ body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+ .tabs { display:flex; gap:10px; margin-bottom:20px; }
+ .tab { padding:10px 20px; background:#ccc; border-radius:8px; cursor:pointer; font-weight:bold; }
+ .tab.active { background:#0074A8; color:#fff; }
+ .tab-content { display:none; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 8px rgba(0,0,0,0.2); }
+ .tab-content.active { display:block; }
+ table { width:100%; border-collapse:collapse; margin-top:10px; }
+ th, td { padding:10px; border-bottom:1px solid #ccc; text-align:left; }
+ th { background:#0074A8; color:#fff; }
+ .download-btn { margin-top:20px; padding:10px 20px; background:#0074A8; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
 </style>
-
 <script>
-    function showTab(tabName) {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-
-        document.getElementById(tabName).classList.add('active');
-        document.getElementById(tabName + "-tab").classList.add('active');
-    }
+ function showTab(tab) {
+   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+   document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+   document.getElementById(tab).classList.add('active');
+   document.getElementById(tab+'-tab').classList.add('active');
+ }
+ function downloadPDF() {
+   const element = document.getElementById('content');
+   const opt = { margin: 0.5, filename: 'Grade9_Checklist.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4' } };
+   html2pdf().from(element).set(opt).save();
+ }
+ document.addEventListener('DOMContentLoaded', () => {
+   const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+   checkboxes.forEach((cb, i) => {
+     cb.dataset.index = i;
+     const saved = localStorage.getItem('chk_'+i);
+     if (saved === 'true') cb.checked = true;
+     if (saved === 'false') cb.checked = false;
+     cb.addEventListener('change', () => {
+       localStorage.setItem('chk_'+i, cb.checked);
+     });
+   });
+ });
 </script>
-
 </head>
 <body>
-
 <h1>Grade 9 Exam Checklist</h1>
-
 <div class="tabs">
-    <div class="tab active" id="9A-tab" onclick="showTab('9A')">Grade 9A</div>
-    <div class="tab" id="9B-tab" onclick="showTab('9B')">Grade 9B</div>
-    <div class="tab" id="9C-tab" onclick="showTab('9C')">Grade 9C</div>
+ <div class="tab active" id="9A-tab" onclick="showTab('9A')">Grade 9A</div>
+ <div class="tab" id="9B-tab" onclick="showTab('9B')">Grade 9B</div>
+ <div class="tab" id="9C-tab" onclick="showTab('9C')">Grade 9C</div>
 </div>
+<button class="download-btn" onclick="downloadPDF()">Download as PDF</button>
+<div id="content">
 
-<!-- ========== TAB 9A ========== -->
 <div id="9A" class="tab-content active">
-    <h2>Grade 9A</h2>
-    <table>
-        <tr><th>Name</th><th>Assessment Present</th><th>No Assessment</th></tr>
-        <tr><td>Alex John Press</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Amy Britz</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Anesu Cherel Mutepfa</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Bonolo Nkati</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Brandon Louw</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Buhle Boyce</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Cleowin Klazen</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Esam Qosha</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Geneesha Pietersen</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Hlumile Likuwe Dikweni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Iva Busakwe</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Jade Hendricks</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Jordan Macirhandile Mbonde</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Kuhle Usabamahoro</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Lathitha Mlenga</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Litha-Likhanyile Jacobs</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Luke Smit</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Matshidiso Lilitha Nchela</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Mihlali Mncameleni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Njabulo Collin Newman</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Oliver Smith</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Omogolo Mguni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Precious Akondo</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Unam Mafuya</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Virgie-Christina Chelsea Roux</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Yorick Konstabel</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-    </table>
+ <h2>Grade 9A</h2>
+ <table>
+  <tr><th>Name</th><th>Assessment Present</th><th>No Assessment</th></tr>
+  <tr><td>Alex John Press</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Amy Britz</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Anesu Cherel Mutepfa</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Bonolo Nkati</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Brandon Louw</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Buhle Boyce</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Cleowin Klazen</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Esam Qosha</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Geneesha Pietersen</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Hlumile Likuwe Dikweni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Iva Busakwe</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Jade Hendricks</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Jordan Macirhandile Mbonde</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Kuhle Usabamahoro</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Lathitha Mlenga</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Litha-Likhanyile Jacobs</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Luke Smit</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Matshidiso Lilitha Nchela</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Mihlali Mncameleni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Njabulo Collin Newman</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Oliver Smith</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Omogolo Mguni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Precious Akondo</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Unam Mafuya</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Virgie-Christina Chelsea Roux</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Yorick Konstabel</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+ </table>
 </div>
 
-<!-- ========== TAB 9B ========== -->
 <div id="9B" class="tab-content">
-    <h2>Grade 9B</h2>
-    <table>
-        <tr><th>Name</th><th>Assessment Present</th><th>No Assessment</th></tr>
-        <tr><td>Abukwe Vimba</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Amahle Sithokozile Dlamini</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Anam Makhaula</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Anovuyo Luvuyolwethu Blom</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Asakhe Mahobo</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Ayabukwa Qamngana</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Bulela Ngalo</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Endinako Feni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Eyamintando Nama</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Hlalumenathi Mrwata</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Hlalumi Yandisa Njara</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Iviwe Xego</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Khalipa Mlanjana</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Liyema Lwazi Bambata</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Luniko Maduka</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Luniko Phekezela</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Messie Tshupa-Akata</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Mila Ngxitho</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Mvelo Mihlali Rasi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Ngcali Lulutho Vantyi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Nhlanhla Khumoetsile Langeni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Siboniso Nyalambisa</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Sinawo-Amahle Kenneth Jnr Siqwepu</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Sisipho Komanisi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Viwe Maqhina</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Wezo Zikho Makamba</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-    </table>
+ <h2>Grade 9B</h2>
+ <table>
+  <tr><th>Name</th><th>Assessment Present</th><th>No Assessment</th></tr>
+  <tr><td>Abukwe Vimba</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Amahle Sithokozile Dlamini</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Anam Makhaula</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Anovuyo Luvuyolwethu Blom</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Asakhe Mahobo</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Ayabukwa Qamngana</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Bulela Ngalo</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Endinako Feni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Eyamintando Nama</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Hlalumenathi Mrwata</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Hlalumi Yandisa Njara</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Iviwe Xego</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Khalipa Mlanjana</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Liyema Lwazi Bambata</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Luniko Maduka</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Luniko Phekezela</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Messie Tshupa-Akata</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Mila Ngxitho</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Mvelo Mihlali Rasi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Ngcali Lulutho Vantyi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Nhlanhla Khumoetsile Langeni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Siboniso Nyalambisa</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Sinawo-Amahle Kenneth Jnr Siqwepu</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Sisipho Komanisi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Viwe Maqhina</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Wezo Zikho Makamba</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+ </table>
 </div>
 
-<!-- ========== TAB 9C ========== -->
 <div id="9C" class="tab-content">
-    <h2>Grade 9C</h2>
-    <table>
-        <tr><th>Name</th><th>Assessment Present</th><th>No Assessment</th></tr>
-        <tr><td>Akum Limbone Koli</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Amani Dyani</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Asikho Booi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Asonge Kwaza</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Avethandwa Mqamelo</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Banoyolo Bomela</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Chantel Kunashe Diza</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Dale Bradwin Windvogel</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Emihle Mase</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Isiphile Menziwa</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Iviwe Lutho Ngqaqhu</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Katlego Zamela</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Khazimla Mdingi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Kwamnandi Kwanda Temaswati Mavuso</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Linathi Nuse</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Liqhame Gcwabe</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Lukhona Mqhamane</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Luniko Siko</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Lwandile Tyobashe</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Mpilo Gamede</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Mthobisi Mnguni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Oyama Fundiswa Fesi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Oyintanda Ibongwe Sikwatsha</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Sesona Rawe</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Sinesipho Lwazi Fuma</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Sisonke Malusi</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Somila Bomvu</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Sphephelo Gumede</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Ukhonkosi Chuma Gaqa</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Unako Msuthu</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Uyanda Mkhabile</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Uzukhanye Olwamuthando Mazaleni</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-        <tr><td>Zukhanye Mdoda</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
-    </table>
+ <h2>Grade 9C</h2>
+ <table>
+  <tr><th>Name</th><th>Assessment Present</th><th>No Assessment</th></tr>
+  <tr><td>Akum Limbone Koli</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Amani Dyani</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Asikho Booi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Asonge Kwaza</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Avethandwa Mqamelo</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Banoyolo Bomela</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Chantel Kunashe Diza</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Dale Bradwin Windvogel</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Emihle Mase</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Isiphile Menziwa</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Iviwe Lutho Ngqaqhu</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Katlego Zamela</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Khazimla Mdingi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Kwamnandi Kwanda Temасwati Mavuso</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Linathi Nuse</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Liqhame Gcwabe</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Lukhona Mqhamane</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Luniko Siko</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Lwandile Tyobashe</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Mpilo Gamede</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Mthobisi Mnguni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Oyama Fundiswa Fesi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Oyintanda Ibongwe Sikwatsha</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Sesona Rawe</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Sinesipho Lwazi Fuma</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Sisonke Malusi</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Somila Bomvu</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Sphephelo Gumede</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Ukhonkosi Chuma Gaqa</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Unako Msuthu</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Uyanda Mkhabile</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Uzukhanye Olwamuthando Mazaleni</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+  <tr><td>Zukhanye Mdoda</td><td><input type='checkbox'></td><td><input type='checkbox'></td></tr>
+ </table>
 </div>
 
+</div>
 </body>
 </html>
